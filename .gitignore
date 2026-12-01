@@ -1,0 +1,21 @@
+target/
+node_modules/
+*.class
+.env
+*.jar
+*.war
+*.iml
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+logs/
+*.log
+.env
+*.env
+.DS_Store
+Thumbs.db
+
+# 运行时数据（知识库/评测报告不进公开库）
+data/

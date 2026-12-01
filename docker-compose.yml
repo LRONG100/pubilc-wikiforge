@@ -1,0 +1,76 @@
+# WikiForge 一键启动：docker compose up --build
+# 全套：MySQL + RocketMQ(namesrv+broker) + Elasticsearch + 应用(含管理台)
+services:
+
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: wikiforge
+      MYSQL_DATABASE: wikiforge
+    ports:
+      - "3310:3306"          # 宿主机访问入口（本机 3306 常被占用，沿用 3310）
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-pwikiforge"]
+      interval: 5s
+      retries: 20
+
+  rmq-namesrv:
+    image: apache/rocketmq:5.3.1
+    command: sh mqnamesrv
+    ports:
+      - "9876:9876"
+
+  rmq-broker:
+    image: apache/rocketmq:5.3.1
+    command: sh mqbroker -n rmq-namesrv:9876 -c /home/rocketmq/conf/broker-compose.conf
+    environment:
+      NAMESRV_ADDR: rmq-namesrv:9876
+      JAVA_OPT_EXT: -server -Xms256m -Xmx256m -Xmn128m
+    volumes:
+      - ./docker/broker-compose.conf:/home/rocketmq/conf/broker-compose.conf
+    ports:
+      - "10909:10909"
+      - "10911:10911"
+      - "10912:10912"
+    depends_on:
+      - rmq-namesrv
+
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.3
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env                 # LLM_BASE_URL / LLM_API_KEY / LLM_MODEL（本地配置，不进 git）
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data        # 知识库/评测报告持久化（不挂载 = 重建容器即蒸发）
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_PASSWORD: wikiforge
+      RMQ_NAME_SERVER: rmq-namesrv:9876
+      ES_URIS: http://es:9200
+      JWT_SECRET: compose-dev-secret-change-me-32bytes!!!
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rmq-broker:
+        condition: service_started
+      es:
+        condition: service_started
+
+volumes:
+  mysql-data:

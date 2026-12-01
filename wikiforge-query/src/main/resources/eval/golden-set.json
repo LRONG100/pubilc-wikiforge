@@ -1,0 +1,22 @@
+[
+  {"id": 1, "question": "知识编译和 RAG 的本质区别是什么？", "must_include": ["写时", "读时"], "note": "核心范式对比"},
+  {"id": 2, "question": "WikiForge 的引用链路是怎么设计的？", "must_include": ["读过"], "note": "引用=回答∩读过"},
+  {"id": 3, "question": "at-least-once 和 exactly-once 该怎么选？", "must_include": ["幂等"], "note": "MQ 语义"},
+  {"id": 4, "question": "RocketMQ 的 topic 命名有什么规范？", "must_include": ["句点", "-"], "note": "实战踩坑"},
+  {"id": 5, "question": "编译流水线为什么要暂存而不是直接写进 wiki？", "must_include": ["确认"], "note": "两阶段提交"},
+  {"id": 6, "question": "断点续跑是怎么实现的？", "must_include": ["checkpoint"], "note": "长任务韧性"},
+  {"id": 7, "question": "lint 的机械校验和 LLM 校验分别管什么？", "must_include": ["死链", "矛盾"], "note": "lint 双层"},
+  {"id": 8, "question": "两步 CoT Ingest 是什么？出自哪里？", "must_include": ["先分析", "nashsu"], "note": "调研知识"},
+  {"id": 9, "question": "取证引用（Forensic Citations）是谁提出的？解决什么问题？", "must_include": ["axiom", "校验"], "note": "调研知识"},
+  {"id": 10, "question": "WikiForge 为什么不用 LangChain4j？", "must_include": ["harness"], "note": "自研引擎主张"},
+  {"id": 11, "question": "消费幂等靠什么保证？", "must_include": ["状态门"], "note": "MQ 语义"},
+  {"id": 12, "question": "死信队列是干什么用的？", "must_include": ["人工"], "note": "MQ 语义"},
+  {"id": 13, "question": "三层知识结构（raw→wiki→schema）各是什么？", "must_include": ["不可变"], "note": "Karpathy 模式"},
+  {"id": 14, "question": "页面版本回滚为什么不删除历史？", "must_include": ["审计"], "note": "kernel 设计"},
+  {"id": 15, "question": "JS 大数精度为什么会坑前端？怎么解决？", "must_include": ["2^53", "字符串"], "note": "实战踩坑"},
+  {"id": 16, "question": "事件驱动的 page.published 事件现在有哪些消费者？", "must_include": ["索引", "体检"], "note": "事件总线"},
+  {"id": 17, "question": "归一化层支持哪些文件格式？截图怎么处理？", "must_include": ["Markdown", "视觉"], "note": "ingest 设计"},
+  {"id": 18, "question": "重复 ingest 同一篇文件为什么零成本？", "must_include": ["sha"], "note": "增量缓存"},
+  {"id": 19, "question": "nashsu/llm_wiki 有哪些值得借鉴的设计？", "must_include": ["两步", "增量"], "note": "调研知识"},
+  {"id": 20, "question": "WikiForge 的部署形态是什么？为什么单体优先？", "must_include": ["单体"], "note": "架构主张"}
+]

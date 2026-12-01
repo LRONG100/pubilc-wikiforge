@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.wikiforge</groupId>
+    <artifactId>wikiforge</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>wikiforge-agent-engine</artifactId>
+  <name>wikiforge-agent-engine</name>
+  <description>自研 Agent 引擎：LLM 协议 / AgentLoop / Tool / trace / 成本记账</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.wikiforge</groupId>
+      <artifactId>wikiforge-common</artifactId>
+    </dependency>
+    <!-- WebClient + Jackson 编解码 + Reactor（stage-1 只用同步 block，流式 SSE 后续上） -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webflux</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- 录制回放式假 HTTP 服务器：测试能断言"发出去的请求体长什么样" -->
+    <dependency>
+      <groupId>com.squareup.okhttp3</groupId>
+      <artifactId>mockwebserver</artifactId>
+      <version>4.12.0</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.wikiforge</groupId>
+    <artifactId>wikiforge</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>wikiforge-admin</artifactId>
+  <name>wikiforge-admin</name>
+  <description>统一 API 入口（一期单体）：鉴权 / 审核流 / 任务管理 / 看板聚合</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.wikiforge</groupId>
+      <artifactId>wikiforge-kernel</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.wikiforge</groupId>
+      <artifactId>wikiforge-ingest</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.wikiforge</groupId>
+      <artifactId>wikiforge-query</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.wikiforge</groupId>
+      <artifactId>wikiforge-lint</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.wikiforge</groupId>
+      <artifactId>wikiforge-query</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.wikiforge</groupId>
+      <artifactId>wikiforge-lint</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.wikiforge</groupId>
+      <artifactId>wikiforge-mcp</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <!-- 鉴权：JWT + RBAC（能力储备模块） -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-impl</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-jackson</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- 打可执行 fat jar -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

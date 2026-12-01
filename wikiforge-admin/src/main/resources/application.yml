@@ -1,0 +1,44 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+      force-response: true   # 响应头声明 charset=UTF-8，防 Windows PowerShell 等客户端按 GBK 误解码
+
+spring:
+  application:
+    name: wikiforge-admin
+  # MySQL 镜像（Docker：docker run -d --name wikiforge-mysql -e MYSQL_ROOT_PASSWORD=wikiforge -e MYSQL_DATABASE=wikiforge -p 3310:3306 mysql:8）
+  # 注意本机 3306/3307 已被两个原生 MySQL 实例占用，容器映射到 3310（换机器改 DB_PORT 即可）
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3310}/${DB_NAME:wikiforge}?useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:wikiforge}
+  servlet:
+    multipart:
+      max-file-size: 100MB       # 默认 1MB，喂大 PDF 会静默炸成 500
+      max-request-size: 100MB
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/schema-kernel.sql,classpath:sql/schema-ingest.sql,classpath:sql/schema-lint.sql,classpath:sql/schema-query.sql
+  # 检索（ES 挂了问答自动降级 MySQL LIKE）
+  elasticsearch:
+    uris: ${ES_URIS:http://localhost:9200}
+
+# 知识库真相源目录（markdown 文件）
+wiki:
+  root: ${WIKI_ROOT:./data/wiki}
+
+# RocketMQ：编译任务 / 死信 / 事件总线
+rocketmq:
+  name-server: ${RMQ_NAME_SERVER:localhost:9876}
+  producer:
+    group: wikiforge-admin-producer
+
+# LLM 接入（阶段 1 起使用）：从环境变量读取，不写死、不进 git
+llm:
+  base-url: ${LLM_BASE_URL:}
+  api-key: ${LLM_API_KEY:}
+  model: ${LLM_MODEL:}
